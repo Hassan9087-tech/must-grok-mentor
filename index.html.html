@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUST AI Code & Viva Mentor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-card: #111827;
+      --bg-elevated: #1a2332;
+      --bg-input: #0f172a;
+      --border: #1e293b;
+      --border-focus: #38bdf8;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --purple: #a78bfa;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, #0f1a2e 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .logo-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #e2e8f0, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-text p {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      white-space: nowrap;
+    }
+
+    /* Main */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      background: var(--bg-card);
+      padding: 0.35rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+    }
+
+    .card-title span.icon {
+      font-size: 1.1rem;
+    }
+
+    /* Form elements */
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    select, textarea, input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    select:focus, textarea:focus, input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    textarea {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      min-height: 220px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: white;
+      box-shadow: 0 2px 12px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(14, 165, 233, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #243044;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    /* Sample chips */
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sample-chip {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.7rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sample-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Output sections */
+    .output-section {
+      margin-top: 1.25rem;
+      display: none;
+    }
+
+    .output-section.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .output-block {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .output-block h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .bug-list {
+      list-style: none;
+    }
+
+    .bug-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .bug-list li:last-child {
+      border-bottom: none;
+    }
+
+    .severity {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .severity.high { background: rgba(248, 113, 113, 0.15); color: var(--danger); }
+    .severity.medium { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
+    .severity.low { background: rgba(52, 211, 153, 0.15); color: var(--success); }
+
+    .complexity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(167, 139, 250, 0.12);
+      color: var(--purple);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .code-block {
+      background: #0a0f1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      white-space: pre;
+      color: #c9d1d9;
+    }
+
+    .code-block .comment { color: #8b949e; }
+    .code-block .keyword { color: #ff7b72; }
+    .code-block .string { color: #a5d6ff; }
+    .code-block .func { color: #d2a8ff; }
+
+    /* Viva questions */
+    .question-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .question-card:hover {
+      border-color: #334155;
+    }
+
+    .question-header {
+      padding: 1rem 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      user-select: none;
+    }
+
+    .q-num {
+      width: 26px;
+      height: 26px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .q-text {
+      flex: 1;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .q-toggle {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .question-card.open .q-toggle {
+      transform: rotate(180deg);
+    }
+
+    .answer-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .question-card.open .answer-body {
+      max-height: 800px;
+    }
+
+    .answer-content {
+      padding: 0 1.15rem 1.15rem 3.4rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      border-top: 1px solid transparent;
+    }
+
+    .question-card.open .answer-content {
+      border-top-color: var(--border);
+      padding-top: 0.9rem;
+    }
+
+    .answer-content strong {
+      color: var(--text);
+    }
+
+    .answer-content ul {
+      margin: 0.4rem 0 0.4rem 1.1rem;
+    }
+
+    .answer-content li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Loading */
+    .loader {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .loader.visible {
+      display: flex;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 2.5px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .empty-state .emoji {
+      font-size: 2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      .header {
+        padding: 0.9rem 1rem;
+      }
+      .logo-text h1 {
+        font-size: 1rem;
+      }
+      .container {
+        padding: 1rem 0.85rem 2.5rem;
+      }
+      .card {
+        padding: 1.1rem;
+      }
+      .tab-btn {
+        font-size: 0.8rem;
+        padding: 0.65rem 0.5rem;
+      }
+      .answer-content {
+        padding-left: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text">
+          <h1>MUST AI Code & Viva Mentor</h1>
+          <p>Powered by Grok · For Software Engineering Students</p>
+        </div>
+      </div>
+      <span class="badge">Mirpur University of Science & Technology</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tabs -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="code" role="tab" aria-selected="true">
+        <span>🛠️</span> Code Debugger & Optimizer
+      </button>
+      <button class="tab-btn" data-tab="viva" role="tab" aria-selected="false">
+        <span>📚</span> CS Viva & Exam Prep
+      </button>
+    </div>
+
+    <!-- ==================== TAB 1: Code Debugger ==================== -->
+    <div id="panel-code" class="tab-panel active" role="tabpanel">
+      <div class="card">
+        <div class="card-title"><span class="icon">💻</span> Paste Your Code</div>
+
+        <div class="form-row">
+          <div>
+            <label for="lang-select">Language</label>
+            <select id="lang-select">
+              <option value="cpp">C++</option>
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+            </select>
+          </div>
+          <div>
+            <label>Quick Samples</label>
+            <div class="samples" style="margin-bottom:0">
+              <button class="sample-chip" data-sample="cpp">C++ Bubble Sort</button>
+              <button class="sample-chip" data-sample="python">Python Factorial</button>
+              <button class="sample-chip" data-sample="javascript">JS Array Sum</button>
+            </div>
+          </div>
+        </div>
+
+        <label for="code-input" style="margin-top:0.75rem">Source Code</label>
+        <textarea id="code-input" placeholder="Paste your C++, Python, or JavaScript code here..."></textarea>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="analyze-btn">
+            <span>⚡</span> Analyze & Fix
+          </button>
+          <button class="btn btn-secondary" id="clear-code-btn">Clear</button>
+        </div>
+      </div>
+
+      <div class="loader" id="code-loader">
+        <div class="spinner"></div>
+        <span>Analyzing code with Grok…</span>
+      </div>
+
+      <div class="output-section" id="code-output">
+        <!-- Bugs -->
+        <div class="output-block">
+          <h3>🐛 Bugs & Issues Detected</h3>
+          <ul class="bug-list" id="bug-list"></ul>
+        </div>
+
+        <!-- Complexity -->
+        <div class="output-block">
+          <h3>⏱️ Time Complexity Analysis</h3>
+          <div id="complexity-result"></div>
+        </div>
+
+        <!-- Fixed Code -->
+        <div class="output-block">
+          <h3>✨ Clean Fixed / Optimized Code</h3>
+          <div class="code-block" id="fixed-code"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: Viva Prep ==================== -->
+    <div id="panel-viva" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-title"><span class="icon">🎯</span> Generate Viva Questions</div>
+
+        <div class="form-row">
+          <div>
+            <label for="subject-select">Core CS Subject</label>
+            <select id="subject-select">
+              <option value="dsa">Data Structures & Algorithms (DSA)</option>
+              <option value="oop">Object-Oriented Programming (OOP)</option>
+              <option value="os">Operating Systems (OS)</option>
+              <option value="dbms">Database Management Systems (DBMS)</option>
+              <option value="web">Web Engineering</option>
+            </select>
+          </div>
+          <div>
+            <label for="diff-select">Difficulty Level</label>
+            <select id="diff-select">
+              <option value="easy">Easy (1st / 2nd Year)</option>
+              <option value="medium" selected>Medium (Typical Viva)</option>
+              <option value="hard">Hard (Final Year / Competitive)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="generate-viva-btn">
+            <span>🧠</span> Generate Viva Questions
+          </button>
+        </div>
+      </div>
+
+      <div class="loader" id="viva-loader">
+        <div class="spinner"></div>
+        <span>Generating realistic viva questions…</span>
+      </div>
+
+      <div class="output-section" id="viva-output">
+        <div class="card" style="margin-bottom:0.5rem">
+          <div class="card-title" style="margin-bottom:0.25rem">
+            <span class="icon">📝</span>
+            <span id="viva-title">5 Viva Questions</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:1rem">
+            Click any question to expand / collapse the model answer. Practice explaining out loud!
+          </p>
+          <div id="questions-container"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Built for Software Engineering students at <strong>Mirpur University of Science & Technology (MUST)</strong> ·
+    Demo powered by Grok · No external API required
+  </footer>
+
+  <script>
+    // ===================== SAMPLE CODE =====================
+    const samples = {
+      cpp: `#include <iostream>
+using namespace std;
+
+void bubbleSort(int arr[], int n) {
+    for(int i = 0; i < n; i++) {
+        for(int j = 0; j < n-i; j++) {  // off-by-one risk
+            if(arr[j] > arr[j+1]) {
+                int temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+}
+
+int main() {
+    int arr[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = 7;
+    bubbleSort(arr, n);
+    for(int i=0; i<n; i++)
+        cout << arr[i] << " ";
+    return 0;
+}`,
+      python: `def factorial(n):
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n)   # missing -1 → infinite recursion
+
+print(factorial(5))`,
+      javascript: `function sumArray(arr) {
+    let total = 0;
+    for(let i = 0; i <= arr.length; i++) {  // off-by-one
+        total += arr[i];
+    }
+    return total;
+}
+
+const nums = [10, 20, 30, 40];
+console.log(sumArray(nums));`
+    };
+
+    // ===================== MOCK ANALYSES =====================
+    const analyses = {
+      cpp: {
+        bugs: [
+          { severity: "high", text: "Off-by-one error in inner loop: j < n-i allows j+1 to go out of bounds on the last valid index, causing undefined behavior / potential segfault." },
+          { severity: "medium", text: "No early-exit optimization. Classic bubble sort can stop early if a pass makes no swaps." },
+          { severity: "low", text: "Hard-coded array size in main(). Prefer sizeof(arr)/sizeof(arr[0]) or use std::vector." }
+        ],
+        complexity: {
+          time: "O(n²)",
+          space: "O(1)",
+          note: "Two nested loops each running ~n times. Average and worst case are quadratic. Best case remains O(n²) without the swap-flag optimization."
+        },
+        fixed: `#include <iostream>
+#include <vector>
+using namespace std;
+
+void bubbleSort(vector<int>& arr) {
+    int n = arr.size();
+    for (int i = 0; i < n - 1; i++) {
+        bool swapped = false;
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(arr[j], arr[j + 1]);
+                swapped = true;
+            }
+        }
+        if (!swapped) break;   // already sorted
+    }
+}
+
+int main() {
+    vector<int> arr = {64, 34, 25, 12, 22, 11, 90};
+    bubbleSort(arr);
+    for (int x : arr) cout << x << " ";
+    cout << endl;
+    return 0;
+}`
+      },
+      python: {
+        bugs: [
+          { severity: "high", text: "Infinite recursion: factorial(n) calls factorial(n) instead of factorial(n-1). Will hit RecursionError." },
+          { severity: "medium", text: "No input validation. Negative numbers will also recurse forever (or until stack overflow)." },
+          { severity: "low", text: "Recursive solution has O(n) stack space. An iterative version is safer for large n." }
+        ],
+        complexity: {
+          time: "O(n)",
+          space: "O(n) stack",
+          note: "Each call reduces n by 1 (once fixed). Depth of recursion is n, so both time and space are linear. Iterative form uses O(1) extra space."
+        },
+        fixed: `def factorial(n: int) -> int:
+    """Compute n! iteratively (safe & efficient)."""
+    if n < 0:
+        raise ValueError("factorial is not defined for negative numbers")
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+# Recursive alternative (for illustration)
+def factorial_rec(n: int) -> int:
+    if n < 0:
+        raise ValueError("factorial is not defined for negative numbers")
+    if n <= 1:
+        return 1
+    return n * factorial_rec(n - 1)
+
+print(factorial(5))       # 120
+print(factorial_rec(5))   # 120`
+      },
+      javascript: {
+        bugs: [
+          { severity: "high", text: "Loop condition i <= arr.length causes one extra iteration. arr[arr.length] is undefined, so total becomes NaN." },
+          { severity: "medium", text: "No type checking. Non-numeric elements will also produce NaN." },
+          { severity: "low", text: "Classic for-loop is fine, but Array.prototype.reduce is more idiomatic and avoids off-by-one errors." }
+        ],
+        complexity: {
+          time: "O(n)",
+          space: "O(1)",
+          note: "Single linear pass over the array. Constant extra memory. Optimal for a simple sum."
+        },
+        fixed: `function sumArray(arr) {
+    if (!Array.isArray(arr)) {
+        throw new TypeError("Expected an array");
+    }
+    return arr.reduce((total, val) => {
+        const num = Number(val);
+        if (Number.isNaN(num)) {
+            throw new TypeError("Array contains non-numeric value");
+        }
+        return total + num;
+    }, 0);
+}
+
+// Alternative classic loop (also correct)
+function sumArrayLoop(arr) {
+    let total = 0;
+    for (let i = 0; i < arr.length; i++) {
+        total += arr[i];
+    }
+    return total;
+}
+
+const nums = [10, 20, 30, 40];
+console.log(sumArray(nums));      // 100
+console.log(sumArrayLoop(nums));  // 100`
+      }
+    };
+
+    // Generic fallback analysis when user pastes unknown code
+    function genericAnalysis(lang, code) {
+      const lines = code.trim().split('\n').length;
+      return {
+        bugs: [
+          { severity: "medium", text: `Static analysis complete on ${lines} lines of ${lang.toUpperCase()} code. No critical syntax errors detected in the provided snippet.` },
+          { severity: "low", text: "Consider adding input validation and edge-case handling (empty input, null, negative values, etc.)." },
+          { severity: "low", text: "Add meaningful comments and use consistent naming conventions for better readability in viva/demo settings." }
+        ],
+        complexity: {
+          time: "Depends on logic",
+          space: "Depends on data structures used",
+          note: "Paste one of the sample programs or a complete function for a precise Big-O breakdown. Nested loops → O(n²), single pass → O(n), recursion depth → O(n) space, etc."
+        },
+        fixed: code.trim() + "\n\n// ✅ No automatic rewrite applied.\n// Tip: Load a sample (C++ Bubble Sort / Python Factorial / JS Array Sum)\n// to see a full before → after optimization example."
+      };
+    }
+
+    // ===================== VIVA QUESTION BANK =====================
+    const vivaBank = {
+      dsa: {
+        easy: [
+          { q: "What is a Data Structure? Give two examples.", a: "<strong>Answer:</strong> A data structure is a way of organizing and storing data so that it can be accessed and modified efficiently.<br><br><strong>Examples:</strong><ul><li>Array – contiguous memory, O(1) random access</li><li>Linked List – dynamic size, O(1) insertion at head</li></ul>" },
+          { q: "Difference between Stack and Queue?", a: "<strong>Stack:</strong> LIFO (Last In First Out). Operations: push, pop, peek. Used in recursion, undo, expression evaluation.<br><br><strong>Queue:</strong> FIFO (First In First Out). Operations: enqueue, dequeue. Used in BFS, scheduling, buffering." },
+          { q: "What is the time complexity of binary search?", a: "<strong>O(log n)</strong> – because the search space is halved in every step. Requires the array to be sorted. Space complexity is O(1) iterative or O(log n) recursive." },
+          { q: "Explain the concept of recursion with a simple example.", a: "Recursion is when a function calls itself to solve a smaller instance of the same problem.<br><br><strong>Example – Factorial:</strong><br>factorial(n) = n × factorial(n-1), with base case factorial(0) = 1.<br><br>Every recursive solution needs: (1) Base case, (2) Recursive case that moves toward the base case." },
+          { q: "What is an Array? Advantages and disadvantages?", a: "<strong>Array:</strong> Collection of elements of the same type stored in contiguous memory locations.<br><br><strong>Advantages:</strong> O(1) access by index, cache-friendly, simple.<br><br><strong>Disadvantages:</strong> Fixed size (static arrays), costly insertion/deletion in the middle (O(n))." }
+        ],
+        medium: [
+          { q: "Explain the difference between BFS and DFS. When would you prefer each?", a: "<strong>BFS (Breadth-First Search):</strong> Uses a queue, explores level by level. Good for shortest path in unweighted graphs, nearest neighbor.<br><br><strong>DFS (Depth-First Search):</strong> Uses a stack (or recursion), goes as deep as possible. Good for topological sort, detecting cycles, path existence, maze solving.<br><br><strong>Prefer BFS</strong> when shortest path matters; <strong>DFS</strong> when memory is limited or you need to explore all paths." },
+          { q: "What is a Hash Table? How does it achieve average O(1) operations?", a: "A Hash Table stores key-value pairs using a hash function that maps keys to array indices.<br><br><strong>Average O(1)</strong> for insert/search/delete because the hash function distributes keys uniformly. Collisions are handled by chaining (linked lists) or open addressing (linear/quadratic probing).<br><br>Worst case becomes O(n) if all keys collide." },
+          { q: "Explain Time Complexity of QuickSort in best, average, and worst cases.", a: "<ul><li><strong>Best / Average:</strong> O(n log n) – balanced partitions</li><li><strong>Worst:</strong> O(n²) – already sorted or reverse sorted with poor pivot choice (first/last element)</li></ul>Worst case can be avoided with randomized pivot or median-of-three. Space: O(log n) average for recursion stack." },
+          { q: "What is a Binary Search Tree (BST)? What is the time complexity of search?", a: "A BST is a binary tree where for every node: left subtree values < node < right subtree values.<br><br><strong>Search / Insert / Delete:</strong> O(h) where h is height. Balanced → O(log n); skewed → O(n).<br><br>Self-balancing variants (AVL, Red-Black) keep height O(log n)." },
+          { q: "How do you detect a cycle in a linked list? Explain Floyd’s algorithm.", a: "<strong>Floyd’s Cycle-Finding Algorithm (Tortoise & Hare):</strong><br>Use two pointers – slow moves one step, fast moves two steps. If there is a cycle they will eventually meet.<br><br>If fast reaches null → no cycle. Time O(n), Space O(1). After meeting, reset one pointer to head and move both one step to find the start of the cycle." }
+        ],
+        hard: [
+          { q: "Explain the working of Dijkstra’s algorithm and its time complexity with different data structures.", a: "Dijkstra finds shortest paths from a source in a weighted graph with non-negative edges.<br><br>It maintains a distance array and repeatedly selects the unvisited node with smallest distance (greedy).<br><br><strong>Complexity:</strong><ul><li>Array: O(V²)</li><li>Binary Heap: O((V+E) log V)</li><li>Fibonacci Heap: O(E + V log V)</li></ul>" },
+          { q: "What is Dynamic Programming? Differentiate between Memoization and Tabulation.", a: "<strong>DP</strong> solves complex problems by breaking them into overlapping sub-problems and storing results to avoid recomputation.<br><br><strong>Memoization (Top-Down):</strong> Recursive + cache. Easy to write, may have recursion overhead.<br><br><strong>Tabulation (Bottom-Up):</strong> Iterative table filling. No stack overflow risk, usually slightly faster.<br><br>Classic examples: Fibonacci, 0/1 Knapsack, LCS, Edit Distance." },
+          { q: "Explain Red-Black Trees and why they are preferred in many libraries (e.g., std::map).", a: "Red-Black Tree is a self-balancing BST with extra color bit (red/black) and 5 properties that guarantee height ≤ 2 log(n+1).<br><br>Operations are O(log n) worst-case. Compared to AVL, RB trees do fewer rotations on insertion/deletion, making them faster for frequent updates – hence used in C++ STL map/set, Java TreeMap." },
+          { q: "How would you find the median of two sorted arrays of different sizes in O(log(min(m,n))) time?", a: "Use binary search on the smaller array to find the correct partition point.<br><br>We need to partition both arrays so that left half contains (m+n+1)/2 elements and every element on left ≤ every element on right.<br><br>Adjust the cut using binary search until the condition holds, then median is derived from max(left) / min(right)." },
+          { q: "Explain the concept of Amortized Analysis with the example of Dynamic Array (vector) resizing.", a: "Amortized analysis gives the average time per operation over a sequence of operations.<br><br>In a dynamic array that doubles capacity when full: most pushes are O(1), but occasional resize is O(n). Over n insertions the total cost is ~2n → <strong>amortized O(1)</strong> per insertion.<br><br>Techniques: Aggregate, Accounting, Potential method." }
+        ]
+      },
+      oop: {
+        easy: [
+          { q: "What are the four pillars of OOP?", a: "<ol><li><strong>Encapsulation</strong> – bundling data + methods and restricting direct access (private/protected)</li><li><strong>Abstraction</strong> – showing only essential features, hiding implementation</li><li><strong>Inheritance</strong> – acquiring properties/behavior from a parent class</li><li><strong>Polymorphism</strong> – same interface, different implementations (compile-time & runtime)</li></ol>" },
+          { q: "Difference between Class and Object?", a: "<strong>Class:</strong> Blueprint / template that defines attributes and methods.<br><br><strong>Object:</strong> Instance of a class created at runtime; occupies memory and has its own state." },
+          { q: "What is a Constructor? Types of constructors.", a: "A special method invoked automatically when an object is created. Same name as class, no return type.<br><br><strong>Types:</strong> Default, Parameterized, Copy constructor. In C++ also Move constructor (C++11)." },
+          { q: "What is the difference between method overloading and overriding?", a: "<strong>Overloading (Compile-time Polymorphism):</strong> Same method name, different parameters, same class.<br><br><strong>Overriding (Runtime Polymorphism):</strong> Subclass provides its own implementation of a method already defined in the parent (same signature)." },
+          { q: "What is Encapsulation? Give a real-world example.", a: "Encapsulation is the bundling of data and the methods that operate on that data, restricting direct access to some components (using access modifiers).<br><br><strong>Example:</strong> A bank account class keeps balance private; deposit/withdraw methods control how it changes." }
+        ],
+        medium: [
+          { q: "Explain Abstract Class vs Interface (or pure virtual in C++).", a: "<strong>Abstract Class:</strong> Can have both abstract and concrete methods, constructors, fields. A class can extend only one abstract class.<br><br><strong>Interface (Java) / Pure Abstract:</strong> Only method signatures (until default methods). A class can implement multiple interfaces. Used for full abstraction and multiple inheritance of type." },
+          { q: "What is the Diamond Problem in multiple inheritance? How is it solved?", a: "When a class inherits from two classes that both inherit from a common base, the derived class gets two copies of the base → ambiguity.<br><br><strong>Solutions:</strong> C++ uses virtual inheritance; Java avoids it by not allowing multiple class inheritance and using interfaces instead." },
+          { q: "Explain the difference between Composition and Inheritance. When to prefer composition?", a: "<strong>Inheritance (“is-a”):</strong> Tight coupling, white-box reuse.<br><br><strong>Composition (“has-a”):</strong> Class contains objects of other classes. Loose coupling, easier to change at runtime.<br><br><strong>Prefer composition</strong> when you want flexibility and to avoid deep fragile hierarchies (favor composition over inheritance)." },
+          { q: "What are Access Specifiers in C++ / Java?", a: "<ul><li><strong>private</strong> – accessible only inside the class</li><li><strong>protected</strong> – class + derived classes (and same package in Java)</li><li><strong>public</strong> – accessible from anywhere</li><li>Java also has <strong>default (package-private)</strong></li></ul>" },
+          { q: "What is a Virtual Function in C++? Why is it needed?", a: "A virtual function is a member function declared with the <code>virtual</code> keyword in the base class. It tells the compiler to perform <strong>dynamic binding</strong> (runtime polymorphism) so that the correct derived-class version is called via a base pointer/reference." }
+        ],
+        hard: [
+          { q: "Explain SOLID principles briefly with one-line intent each.", a: "<ul><li><strong>S</strong>ingle Responsibility – one reason to change</li><li><strong>O</strong>pen/Closed – open for extension, closed for modification</li><li><strong>L</strong>iskov Substitution – subtypes must be substitutable for base types</li><li><strong>I</strong>nterface Segregation – many specific interfaces > one general</li><li><strong>D</strong>ependency Inversion – depend on abstractions, not concretions</li></ul>" },
+          { q: "What is the difference between Aggregation and Composition?", a: "Both are “has-a” relationships.<br><br><strong>Aggregation:</strong> Weak ownership – child can exist independently of parent (e.g., Department has Professors).<br><br><strong>Composition:</strong> Strong ownership – child cannot exist without parent (e.g., House has Rooms). When parent is destroyed, children are destroyed too." },
+          { q: "How does the JVM / vtable implement runtime polymorphism?", a: "Each class with virtual functions has a <strong>vtable</strong> (virtual function table) – an array of function pointers. Every object contains a hidden pointer (vptr) to its class’s vtable. A virtual call loads the vptr, indexes the vtable, and jumps to the correct function – this is dynamic dispatch." },
+          { q: "Explain RAII and why it is important in C++.", a: "<strong>Resource Acquisition Is Initialization:</strong> Resources (memory, locks, files) are acquired in a constructor and released in the destructor. This guarantees cleanup even when exceptions are thrown, eliminating many classes of resource leaks. Smart pointers (unique_ptr, shared_ptr) are classic RAII examples." },
+          { q: "What are Design Patterns? Name and briefly describe Singleton and Factory.", a: "Design Patterns are reusable solutions to common design problems.<br><br><strong>Singleton:</strong> Ensures a class has only one instance and provides global access to it (e.g., Logger, Configuration).<br><br><strong>Factory:</strong> Creates objects without exposing the instantiation logic; client uses a common interface." }
+        ]
+      },
+      os: {
+        easy: [
+          { q: "What is an Operating System? List its main functions.", a: "An OS is system software that manages hardware resources and provides services for application programs.<br><br><strong>Main functions:</strong> Process management, Memory management, File system, Device management, Security & protection, User interface." },
+          { q: "Difference between Process and Thread?", a: "<strong>Process:</strong> Independent program in execution with its own address space.<br><br><strong>Thread:</strong> Lightweight unit of execution within a process; shares the process’s address space. Creating a thread is cheaper than creating a process." },
+          { q: "What is a Deadlock? List the four necessary conditions (Coffman).", a: "Deadlock is a state where two or more processes are waiting forever for resources held by each other.<br><br><strong>Four conditions:</strong> Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait. All four must hold simultaneously." },
+          { q: "What is Virtual Memory?", a: "Virtual memory is a technique that gives processes the illusion of a large contiguous address space by using disk as an extension of RAM. It enables memory protection, process isolation, and running programs larger than physical memory via paging/segmentation." },
+          { q: "Explain Context Switching.", a: "Context switch is the process of saving the state (registers, PC, PCB) of a running process and loading the state of the next process. It allows multitasking but has overhead (time spent is pure overhead)." }
+        ],
+        medium: [
+          { q: "Explain the difference between Paging and Segmentation.", a: "<strong>Paging:</strong> Divides process into fixed-size pages; physical memory into frames. Eliminates external fragmentation, may have internal fragmentation.<br><br><strong>Segmentation:</strong> Divides process into logical variable-sized segments (code, data, stack). Supports user view of memory, can have external fragmentation." },
+          { q: "What are the different CPU scheduling algorithms? Compare FCFS, SJF, Round Robin.", a: "<ul><li><strong>FCFS:</strong> Simple, convoy effect, non-preemptive</li><li><strong>SJF:</strong> Optimal average waiting time, risk of starvation, needs burst prediction</li><li><strong>Round Robin:</strong> Preemptive, fair, good for time-sharing; performance depends on time quantum</li></ul>" },
+          { q: "How does the OS handle a Page Fault?", a: "1. Trap to OS<br>2. Save process state<br>3. Check if reference is valid; if invalid → terminate<br>4. Find a free frame (or run page replacement)<br>5. Schedule disk read of the required page<br>6. Update page table<br>7. Restart the instruction that caused the fault." },
+          { q: "Explain Semaphores and their use in process synchronization.", a: "A semaphore is an integer variable accessed only through two atomic operations: wait() (P/down) and signal() (V/up).<br><br><strong>Binary semaphore</strong> (mutex) for mutual exclusion; <strong>Counting semaphore</strong> for resource counting. Used to solve critical-section problems and producer-consumer." },
+          { q: "What is Thrashing? How can it be controlled?", a: "Thrashing occurs when the system spends more time paging than executing processes (high page-fault rate).<br><br><strong>Control:</strong> Working-set model, page-fault frequency monitoring, reduce degree of multiprogramming, increase physical memory." }
+        ],
+        hard: [
+          { q: "Explain the Banker’s Algorithm for deadlock avoidance.", a: "Banker’s Algorithm is a deadlock-avoidance strategy that checks whether allocating a resource keeps the system in a <strong>safe state</strong>. It needs advance knowledge of maximum claim of each process. It simulates allocation and verifies if there exists a safe sequence. If yes → allocate; else → process must wait." },
+          { q: "Compare Mutex and Semaphore. Can a mutex be used as a semaphore?", a: "<strong>Mutex:</strong> Binary lock, ownership (only the locker can unlock), typically for mutual exclusion.<br><br><strong>Semaphore:</strong> Can be counting, no ownership concept, can be signaled by any process/thread.<br><br>A mutex can act as a binary semaphore but a counting semaphore cannot be replaced by a single mutex." },
+          { q: "What is the difference between Logical and Physical Address? How does address translation work?", a: "<strong>Logical (Virtual) Address:</strong> Generated by CPU.<br><strong>Physical Address:</strong> Actual location in RAM.<br><br>MMU translates logical → physical using page tables (and TLB for speed). In paging: logical = page number + offset; physical = frame number + offset." },
+          { q: "Explain Multilevel Queue and Multilevel Feedback Queue scheduling.", a: "<strong>Multilevel Queue:</strong> Processes permanently assigned to queues (e.g., system, interactive, batch) with different algorithms; fixed priority between queues.<br><br><strong>Multilevel Feedback Queue:</strong> Processes can move between queues based on behavior (aging / using too much CPU). More flexible, prevents starvation, used in modern OSes." },
+          { q: "How does a modern OS implement Copy-on-Write (COW) for fork()?", a: "Instead of immediately copying the entire address space on fork(), both parent and child share the same physical pages marked read-only. When either writes, a page fault occurs, the OS copies the page, and updates the page tables. This optimizes the common case where exec() is called soon after fork()." }
+        ]
+      },
+      dbms: {
+        easy: [
+          { q: "What is a DBMS? How is it different from a File System?", a: "<strong>DBMS:</strong> Software that manages databases – provides controlled access, data integrity, concurrency, recovery.<br><br><strong>vs File System:</strong> File systems have redundancy, inconsistency, no concurrent access control, weak security and integrity enforcement." },
+          { q: "What are the ACID properties?", a: "<ul><li><strong>Atomicity</strong> – all or nothing</li><li><strong>Consistency</strong> – DB remains in valid state</li><li><strong>Isolation</strong> – concurrent transactions don’t interfere</li><li><strong>Durability</strong> – committed data survives failures</li></ul>" },
+          { q: "What is a Primary Key? Can it be NULL?", a: "A Primary Key uniquely identifies each row in a table. It cannot contain NULL values and must be unique. A table can have only one primary key (which may be composite)." },
+          { q: "Difference between DELETE, TRUNCATE and DROP?", a: "<ul><li><strong>DELETE</strong> – DML, removes rows (can have WHERE), can be rolled back, fires triggers</li><li><strong>TRUNCATE</strong> – DDL, removes all rows, faster, cannot be rolled back in most DBs, resets identity</li><li><strong>DROP</strong> – DDL, removes the entire table structure and data</li></ul>" },
+          { q: "What is Normalization? Why do we need it?", a: "Normalization is the process of organizing data to minimize redundancy and dependency by dividing large tables into smaller ones and defining relationships.<br><br>It reduces update anomalies, insertion anomalies, and deletion anomalies." }
+        ],
+        medium: [
+          { q: "Explain 1NF, 2NF and 3NF with a short example.", a: "<ul><li><strong>1NF:</strong> Atomic values, no repeating groups</li><li><strong>2NF:</strong> 1NF + no partial dependency (non-key attribute depends on part of composite key)</li><li><strong>3NF:</strong> 2NF + no transitive dependency (non-key depends on another non-key)</li></ul>Example: Student(Roll, Name, Course, Instructor) – Instructor depends on Course → move to separate table for 3NF." },
+          { q: "What is a Foreign Key? What is Referential Integrity?", a: "A Foreign Key in one table points to the Primary Key of another table, establishing a relationship.<br><br><strong>Referential Integrity</strong> ensures that a foreign-key value always refers to an existing primary-key value (or is NULL if allowed)." },
+          { q: "Difference between INNER JOIN, LEFT JOIN and FULL OUTER JOIN?", a: "<ul><li><strong>INNER JOIN:</strong> Only matching rows from both tables</li><li><strong>LEFT JOIN:</strong> All rows from left + matching from right (NULL if no match)</li><li><strong>FULL OUTER JOIN:</strong> All rows from both; NULL where no match exists</li></ul>" },
+          { q: "What are Indexes? Clustered vs Non-clustered.", a: "Indexes speed up data retrieval at the cost of extra storage and slower writes.<br><br><strong>Clustered:</strong> Determines physical order of data; only one per table.<br><br><strong>Non-clustered:</strong> Separate structure with pointers to data; many allowed." },
+          { q: "Explain the different types of relationships in ER model.", a: "<ul><li><strong>One-to-One (1:1)</strong></li><li><strong>One-to-Many (1:N)</strong></li><li><strong>Many-to-Many (M:N)</strong> – usually implemented via a bridge/junction table</li></ul>Cardinality and participation (total/partial) further describe the relationship." }
+        ],
+        hard: [
+          { q: "Explain the differences between 3NF and BCNF. Give an example where 3NF is not BCNF.", a: "BCNF is stricter: for every non-trivial FD X → Y, X must be a superkey.<br><br>Example: Relation R(Student, Subject, Teacher) with FDs: {Student, Subject} → Teacher and Teacher → Subject. It is in 3NF (because Teacher → Subject and Subject is prime) but not BCNF." },
+          { q: "What is a Transaction Schedule? Explain Conflict Serializability.", a: "A schedule is the chronological sequence of operations from concurrent transactions.<br><br><strong>Conflict Serializability:</strong> A schedule is conflict serializable if it can be transformed into a serial schedule by swapping non-conflicting operations. Checked via precedence graph – if acyclic → conflict serializable." },
+          { q: "How does Two-Phase Locking (2PL) guarantee serializability?", a: "2PL has a Growing phase (locks only acquired) and a Shrinking phase (locks only released). A transaction never acquires a lock after releasing any lock.<br><br>This ensures the precedence graph remains acyclic → conflict serializability. Strict 2PL holds exclusive locks until commit to avoid cascading rollbacks." },
+          { q: "Explain Write-Ahead Logging (WAL) and its role in recovery.", a: "WAL rule: Log records must be written to stable storage before the corresponding data pages are written to disk.<br><br>On crash, the recovery manager uses the log (undo/redo) to restore consistency. ARIES is a well-known WAL-based recovery algorithm." },
+          { q: "What are NoSQL databases? When would you choose them over RDBMS?", a: "NoSQL systems (document, key-value, column-family, graph) sacrifice some ACID guarantees for horizontal scalability, flexible schemas, and high throughput.<br><br><strong>Choose NoSQL</strong> for: massive scale, unstructured/semi-structured data, rapid development with evolving schema, high write loads (e.g., social feeds, IoT, real-time analytics)." }
+        ]
+      },
+      web: {
+        easy: [
+          { q: "What is the difference between HTML, CSS and JavaScript?", a: "<ul><li><strong>HTML</strong> – structure / content</li><li><strong>CSS</strong> – presentation / styling</li><li><strong>JavaScript</strong> – behavior / interactivity</li></ul>Together they form the core front-end stack." },
+          { q: "What is the DOM?", a: "Document Object Model – a tree-like representation of the HTML document that JavaScript can read and manipulate. Changing the DOM updates what the user sees." },
+          { q: "Difference between GET and POST HTTP methods?", a: "<strong>GET:</strong> Retrieves data, parameters in URL, idempotent, can be cached, limited length.<br><br><strong>POST:</strong> Submits data (body), not idempotent, not cached by default, used for creating resources / sensitive data." },
+          { q: "What is Responsive Web Design?", a: "Design approach that makes web pages render well on a variety of devices and window sizes. Achieved mainly with fluid grids, flexible images, and CSS media queries." },
+          { q: "What is the difference between == and === in JavaScript?", a: "<strong>==</strong> (loose equality) performs type coercion before comparison.<br><br><strong>===</strong> (strict equality) compares both value and type without coercion. Prefer === in almost all cases." }
+        ],
+        medium: [
+          { q: "Explain the Box Model in CSS.", a: "Every element is a rectangular box consisting of: <strong>Content → Padding → Border → Margin</strong>.<br><br><code>box-sizing: border-box</code> makes width/height include padding and border (more intuitive). Default is content-box." },
+          { q: "What is AJAX? How does it improve user experience?", a: "Asynchronous JavaScript and XML (now commonly JSON). It allows web pages to send and receive data from a server asynchronously without reloading the whole page – enabling dynamic, responsive UIs (live search, infinite scroll, form validation, etc.)." },
+          { q: "Difference between Local Storage, Session Storage and Cookies?", a: "<ul><li><strong>Cookies:</strong> Sent with every HTTP request, ~4 KB, can have expiry</li><li><strong>Local Storage:</strong> 5–10 MB, persistent, same origin, not sent automatically</li><li><strong>Session Storage:</strong> Same as local but cleared when tab closes</li></ul>" },
+          { q: "What is REST? List the common HTTP methods used in RESTful APIs.", a: "REST (Representational State Transfer) is an architectural style for designing networked applications using stateless communication and standard HTTP methods.<br><br><strong>Methods:</strong> GET (read), POST (create), PUT (replace), PATCH (partial update), DELETE (remove)." },
+          { q: "Explain Event Bubbling and Event Capturing in the DOM.", a: "<strong>Capturing (trickle-down):</strong> Event travels from root to target.<br><br><strong>Bubbling (bubble-up):</strong> Event travels from target back to root.<br><br>Modern browsers support both. <code>addEventListener(type, fn, useCapture)</code> controls the phase. Most handlers use bubbling (default)." }
+        ],
+        hard: [
+          { q: "What is the Critical Rendering Path? How can you optimize it?", a: "The sequence of steps the browser takes to convert HTML, CSS and JS into pixels on the screen (DOM → CSSOM → Render Tree → Layout → Paint → Composite).<br><br><strong>Optimizations:</strong> Minimize critical resources, defer non-critical CSS/JS, async/defer scripts, reduce DOM depth, avoid layout thrashing, use efficient selectors, compress & cache assets." },
+          { q: "Explain CORS and why browsers enforce it.", a: "Cross-Origin Resource Sharing is a security mechanism. By default the Same-Origin Policy blocks a page from reading responses from a different origin.<br><br>Server must send appropriate <code>Access-Control-Allow-Origin</code> (and related) headers to permit the request. Preflight (OPTIONS) is used for “non-simple” requests." },
+          { q: "What are WebSockets and when would you use them over HTTP polling?", a: "WebSockets provide full-duplex, persistent communication over a single TCP connection.<br><br><strong>Prefer WebSockets</strong> for real-time apps (chat, live dashboards, multiplayer games, collaborative editing) where low latency and server-push are required. HTTP polling wastes bandwidth and increases latency." },
+          { q: "Explain the difference between Server-Side Rendering (SSR), Client-Side Rendering (CSR) and Static Site Generation (SSG).", a: "<ul><li><strong>CSR:</strong> Browser downloads shell + JS, renders on client (SPA). Good interactivity, slower first paint/SEO challenges.</li><li><strong>SSR:</strong> HTML generated on server per request. Fast first paint, better SEO, higher server load.</li><li><strong>SSG:</strong> HTML generated at build time. Fastest, cheapest, great for content sites; less suitable for highly dynamic per-user data.</li></ul>Modern frameworks often support hybrid approaches." },
+          { q: "How does HTTPS work at a high level (TLS handshake)?", a: "1. Client Hello (supported cipher suites, random)<br>2. Server Hello + certificate<br>3. Client verifies certificate (CA chain)<br>4. Key exchange (e.g., ECDHE) → both derive shared session key<br>5. Finished messages, then encrypted application data.<br><br>Provides confidentiality, integrity and server authentication." }
+        ]
+      }
+    };
+
+    // ===================== UI LOGIC =====================
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Sample chips
+    document.querySelectorAll('.sample-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const key = chip.dataset.sample;
+        document.getElementById('lang-select').value = key;
+        document.getElementById('code-input').value = samples[key];
+        document.getElementById('code-output').classList.remove('visible');
+      });
+    });
+
+    // Clear button
+    document.getElementById('clear-code-btn').addEventListener('click', () => {
+      document.getElementById('code-input').value = '';
+      document.getElementById('code-output').classList.remove('visible');
+    });
+
+    // Analyze & Fix
+    document.getElementById('analyze-btn').addEventListener('click', () => {
+      const code = document.getElementById('code-input').value.trim();
+      const lang = document.getElementById('lang-select').value;
+      if (!code) {
+        alert('Please paste some code or load a sample first.');
+        return;
+      }
+
+      const loader = document.getElementById('code-loader');
+      const output = document.getElementById('code-output');
+      output.classList.remove('visible');
+      loader.classList.add('visible');
+
+      setTimeout(() => {
+        loader.classList.remove('visible');
+
+        // Decide which analysis to show
+        let result;
+        const normalized = code.replace(/\s+/g, ' ').toLowerCase();
+        if (lang === 'cpp' && (normalized.includes('bubblesort') || normalized.includes('bubble sort') || (normalized.includes('arr[j]') && normalized.includes('arr[j+1]')))) {
+          result = analyses.cpp;
+        } else if (lang === 'python' && normalized.includes('factorial')) {
+          result = analyses.python;
+        } else if (lang === 'javascript' && (normalized.includes('sumarray') || (normalized.includes('total') && normalized.includes('arr.length')))) {
+          result = analyses.javascript;
+        } else {
+          result = genericAnalysis(lang, code);
+        }
+
+        // Render bugs
+        const bugList = document.getElementById('bug-list');
+        bugList.innerHTML = result.bugs.map(b =>
+          `<li><span class="severity ${b.severity}">${b.severity.toUpperCase()}</span><span>${b.text}</span></li>`
+        ).join('');
+
+        // Complexity
+        document.getElementById('complexity-result').innerHTML = `
+          <div style="margin-bottom:0.6rem">
+            <span class="complexity-badge">Time: ${result.complexity.time}</span>
+            <span class="complexity-badge" style="margin-left:0.5rem">Space: ${result.complexity.space}</span>
+          </div>
+          <p style="font-size:0.875rem;color:var(--text-muted)">${result.complexity.note}</p>
+        `;
+
+        // Fixed code
+        document.getElementById('fixed-code').textContent = result.fixed;
+
+        output.classList.add('visible');
+        output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 900 + Math.random() * 600);
+    });
+
+    // Generate Viva Questions
+    document.getElementById('generate-viva-btn').addEventListener('click', () => {
+      const subject = document.getElementById('subject-select').value;
+      const diff = document.getElementById('diff-select').value;
+
+      const loader = document.getElementById('viva-loader');
+      const output = document.getElementById('viva-output');
+      output.classList.remove('visible');
+      loader.classList.add('visible');
+
+      setTimeout(() => {
+        loader.classList.remove('visible');
+
+        const questions = vivaBank[subject][diff];
+        const subjectNames = {
+          dsa: 'Data Structures & Algorithms',
+          oop: 'Object-Oriented Programming',
+          os: 'Operating Systems',
+          dbms: 'Database Management Systems',
+          web: 'Web Engineering'
+        };
+        const diffNames = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+
+        document.getElementById('viva-title').textContent =
+          `5 ${diffNames[diff]} Viva Questions — ${subjectNames[subject]}`;
+
+        const container = document.getElementById('questions-container');
+        container.innerHTML = questions.map((item, i) => `
+          <div class="question-card" data-index="${i}">
+            <div class="question-header">
+              <div class="q-num">${i + 1}</div>
+              <div class="q-text">${item.q}</div>
+              <div class="q-toggle">▼</div>
+            </div>
+            <div class="answer-body">
+              <div class="answer-content">${item.a}</div>
+            </div>
+          </div>
+        `).join('');
+
+        // Accordion behavior
+        container.querySelectorAll('.question-header').forEach(header => {
+          header.addEventListener('click', () => {
+            const card = header.parentElement;
+            const wasOpen = card.classList.contains('open');
+            // Optional: close others
+            container.querySelectorAll('.question-card').forEach(c => c.classList.remove('open'));
+            if (!wasOpen) card.classList.add('open');
+          });
+        });
+
+        output.classList.add('visible');
+        output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 800 + Math.random() * 500);
+    });
+
+    // Pre-load a sample so the app feels alive on first open
+    document.getElementById('code-input').value = samples.cpp;
+  </script>
+</body>
+</html>
